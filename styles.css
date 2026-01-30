@@ -1,0 +1,236 @@
+/* ===== Global Styles ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+
+    /* Original gradient */
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+
+    /* Smooth animated background */
+    background-size: 400% 400%;
+    animation: bgMove 12s ease-in-out infinite, bgFade 4s ease-in-out infinite alternate;
+
+    min-height: 100vh;
+     background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  
+
+}
+
+
+
+/* Gradient shift animation */
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Background brightness fade */
+@keyframes bgFade {
+    from { filter: brightness(100%); }
+    to   { filter: brightness(115%); }
+}
+
+
+/* ===== Container ===== */
+.container {
+    max-width: 900px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.9); /* Soft glass effect */
+    
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Heading ===== */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 25px;
+    animation: slideDown 1s ease;
+}
+
+/* Heading slide-down animation */
+@keyframes slideDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== Search Box ===== */
+.search {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    animation: fadeIn 1.5s ease;
+}
+
+input {
+    flex: 1;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    transition: 0.3s;
+}
+
+/* Glow animation on focus */
+input:focus {
+    border-color: #f77f00;
+    box-shadow: 0 0 15px rgba(247,127,0,0.5);
+    outline: none;
+    animation: inputGlow 1s infinite alternate;
+}
+
+@keyframes inputGlow {
+    from { box-shadow: 0 0 8px rgba(247,127,0,0.3); }
+    to   { box-shadow: 0 0 15px rgba(247,127,0,0.7); }
+}
+
+button {
+    padding: 14px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #f77f00;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s;
+    animation: popIn 1s ease;
+}
+
+/* Button pop animation */
+@keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+button:hover {
+    background: #d26901;
+    transform: scale(1.08);
+    animation: bounce 0.6s;
+}
+
+/* Soft bounce effect */
+@keyframes bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1.05); }
+}
+
+/* ===== Result Section ===== */
+#result {
+    margin-top: 30px;
+    animation: fadeIn 0.7s ease-out;
+}
+
+#result img {
+    width: 300px;
+    border-radius: 12px;
+    display: block;
+    margin: 15px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    animation: zoomIn 0.8s ease;
+}
+
+/* Zoom animation */
+@keyframes zoomIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* Meal Title */
+#result h2 {
+    font-size: 28px;
+    color: #222;
+    margin-bottom: 8px;
+    animation: slideLeft 0.7s ease;
+}
+
+/* Slide-from-left animation */
+@keyframes slideLeft {
+    from { transform: translateX(-25px); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+}
+
+/* Ingredients */
+.ingredients {
+    margin-top: 20px;
+    animation: slideRight 0.9s ease;
+}
+
+@keyframes slideRight {
+    from { transform: translateX(30px); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+}
+
+.instructions {
+    margin-top: 25px;
+    line-height: 1.6;
+    background: #fff7e6;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #f77f00;
+    animation: fadeIn 1.3s ease;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+    #result img {
+        width: 100%;
+    }
+}
+
+/* ===== Floating Emoji Background ===== */
+.floating-icon {
+    position: fixed;
+    font-size: 48px;
+    opacity: 0.25;
+    z-index: 0;
+    pointer-events: none;
+
+    animation:
+        floatY 12s ease-in-out infinite,
+        floatX 18s ease-in-out infinite alternate,
+        rotateEmoji 22s linear infinite;
+}
+
+/* Vertical floating */
+@keyframes floatY {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-40px); }
+    100% { transform: translateY(0); }
+}
+
+/* Horizontal drifting */
+@keyframes floatX {
+    from { transform: translateX(-30px); }
+    to   { transform: translateX(30px); }
+}
+
+/* Slow rotation */
+@keyframes rotateEmoji {
+    from { rotate: 0deg; }
+    to   { rotate: 360deg; }
+}
+
+/* Ensure content stays above emojis */
+.container {
+    position: relative;
+    z-index: 2;
+}
